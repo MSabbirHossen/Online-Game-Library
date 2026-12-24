@@ -1,0 +1,12 @@
+{
+  "/": { "title": "GameHub: find your next mobile game", "description": "Browse popular mobile games by type, compare App Store ratings, download size and requirements, then go straight to the official store page." },
+  "/explore": { "title": "All games | GameHub", "description": "Search and filter mobile games by type, rating and download size." },
+  "/shelf": { "title": "My shelf | GameHub", "description": "The games you have saved on this device.", "noindex": true },
+  "/developers": { "title": "About and contact | GameHub", "description": "GameHub is built by MS Hossen. Get in touch to suggest a game, report a problem or talk about a project." },
+  "/privacy": { "title": "Privacy | GameHub", "description": "What GameHub stores about you, why, and how to delete it." },
+  "/login": { "title": "Log in | GameHub", "description": "Log in to your GameHub account.", "noindex": true },
+  "/register": { "title": "Create an account | GameHub", "description": "Create a GameHub account.", "noindex": true },
+  "/forgot-password": { "title": "Reset your password | GameHub", "description": "Get a link to set a new GameHub password.", "noindex": true },
+  "/my-profile": { "title": "My profile | GameHub", "description": "Your GameHub profile.", "noindex": true },
+  "/update-profile": { "title": "Account settings | GameHub", "description": "Change your GameHub name and photo, or delete your account.", "noindex": true }
+}

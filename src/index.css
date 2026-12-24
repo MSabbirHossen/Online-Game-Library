@@ -1,2 +1,142 @@
 @import "tailwindcss";
-@plugin "daisyui";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-display: "Anybody Variable", "Arial Black", system-ui, sans-serif;
+
+  --color-wall: #ffc73a;
+  --color-ink: #10242b;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+}
+
+:root {
+  color-scheme: light;
+  --page: #edf2f3;
+  --surface: #ffffff;
+  --text: #10242b;
+  --muted: #4a626b;
+  --line: #c3d0d4;
+  --field-line: #6f868f;
+  --link: #0b5f7a;
+  --action: #10242b;
+  --on-action: #ffffff;
+  --danger: #b3261e;
+  --success: #1d6b40;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0f2027;
+    --surface: #18313a;
+    --text: #eaf2f3;
+    --muted: #a9bfc6;
+    --line: #2f4c57;
+    --field-line: #7d98a2;
+    --link: #8fd3ea;
+    --action: #ffc73a;
+    --on-action: #10242b;
+    --danger: #ffb0a8;
+    --success: #8fdcb0;
+  }
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  body {
+    background: var(--page);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-width: 320px;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  .on-wall :focus-visible { outline-color: #10242b; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .display { font-family: var(--font-display); font-weight: 800; font-stretch: 115%; line-height: 1.05; letter-spacing: -0.02em; }
+  .heading { font-family: var(--font-display); font-weight: 750; font-stretch: 105%; line-height: 1.15; letter-spacing: -0.01em; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0.5rem 1.15rem; border-radius: 0.5rem;
+    border: 2px solid transparent; font-weight: 650; text-align: center;
+  }
+  .btn:disabled { opacity: 0.6; cursor: progress; }
+  .btn-primary { background: var(--action); color: var(--on-action); }
+  .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--action) 84%, var(--link)); }
+  .btn-outline { border-color: var(--field-line); color: var(--text); }
+  .btn-outline:hover:not(:disabled) { border-color: var(--text); }
+  .btn-danger { border-color: var(--danger); color: var(--danger); }
+  .btn-ink { background: #10242b; color: #fff; }
+  .btn-ink:hover { background: #24434e; }
+
+  .link { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+  .link:hover { text-decoration-thickness: 2px; }
+
+  .field {
+    width: 100%; min-height: 2.75rem; padding: 0.55rem 0.8rem; font-size: 1rem;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--field-line); border-radius: 0.5rem;
+  }
+  .field[aria-invalid="true"] { border-color: var(--danger); }
+
+  /* The front of a game case: hinge on the left, artwork, title along the foot. */
+  .case {
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    aspect-ratio: 4 / 5; container-type: inline-size;
+    background: var(--case); color: var(--case-text);
+    border-radius: 3px 10px 10px 3px;
+  }
+  .case::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4.5%; background: rgb(16 36 43 / 0.22); }
+  .case-art { flex: 1; min-height: 0; padding: 7% 9% 0 13%; }
+  .case-art svg { width: 100%; height: 100%; }
+  .case-title {
+    padding: 4% 8% 8% 13%; font-family: var(--font-display); font-weight: 800; font-stretch: 85%;
+    font-size: 11cqi; line-height: 1.05; overflow-wrap: break-word;
+  }
+
+  /* Shelf */
+  .shelf { display: flex; align-items: flex-end; gap: 3px; height: 19rem; overflow-x: auto; scrollbar-width: none; }
+  .shelf::-webkit-scrollbar { display: none; }
+  .shelf-item {
+    display: block; flex: 1 0 2.6rem; height: var(--h); overflow: hidden;
+    transition: flex-basis 260ms cubic-bezier(0.2, 0.8, 0.3, 1), height 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .shelf-item[data-open="true"] { flex: 0 0 14.4rem; height: 18rem; }
+  .shelf-item > a { display: block; height: 100%; }
+  .shelf-item > a:focus-visible { outline-offset: -5px; outline-color: #fff; }
+  .spine {
+    height: 100%; display: flex; justify-content: center; padding-block: 0.8rem;
+    background: var(--case); color: var(--case-text); border-radius: 3px;
+    border-block: 6px solid rgb(16 36 43 / 0.22);
+    font-family: var(--font-display); font-weight: 750; font-stretch: 78%; font-size: 1rem;
+    white-space: nowrap; overflow: hidden;
+  }
+  .spine > span { writing-mode: vertical-rl; }
+  .shelf-item .case { height: 100%; width: 14.4rem; }
+  .plank { height: 0.9rem; background: #10242b; }
+
+  .prose-block > * + * { margin-top: 1rem; }
+  .prose-block h2 { margin-top: 2.25rem; }
+}
+
+@keyframes toast-in { from { transform: translateY(0.75rem); opacity: 0; } }
+.toast { animation: toast-in 180ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

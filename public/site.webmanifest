@@ -1,0 +1,12 @@
+{
+  "name": "GameHub",
+  "short_name": "GameHub",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#edf2f3",
+  "theme_color": "#ffc73a",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

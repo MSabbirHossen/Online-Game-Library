@@ -1,91 +1,48 @@
-import React, { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { AuthProvider } from "./context/AuthContext";
-import Layout from "./components/Layout/Layout";
+import { lazy } from "react";
+import { Route, Routes } from "react-router";
+import Layout from "./components/Layout";
+import { GuestOnly, RequireAuth } from "./components/RouteGuards";
+import { AuthProvider } from "./context/AuthProvider";
+import { ToastProvider } from "./context/ToastProvider";
 import Home from "./pages/Home";
-import Login from "./pages/Auth/Login";
-import Register from "./pages/Auth/Register";
-import ForgotPassword from "./pages/Auth/ForgotPassword";
-import GameDetails from "./pages/GameDetails";
-import MyProfile from "./pages/MyProfile";
-import UpdateProfile from "./pages/UpdateProfile";
-import NotFound from "./pages/NotFound";
-import ProtectedRoute from "./components/ProtectedRoute";
-import ExploreGames from "./pages/ExploreGames";
-import PopularGames from "./components/PopularGames/PopularGames";
-import MeetDeveloper from "./pages/MeetDeveloper";
 
-function AppContent() {
-  const location = useLocation();
+const Explore = lazy(() => import("./pages/Explore"));
+const GameDetails = lazy(() => import("./pages/GameDetails"));
+const Shelf = lazy(() => import("./pages/Shelf"));
+const About = lazy(() => import("./pages/About"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Login = lazy(() => import("./pages/auth/Login"));
+const Register = lazy(() => import("./pages/auth/Register"));
+const ForgotPassword = lazy(() => import("./pages/auth/ForgotPassword"));
+const Profile = lazy(() => import("./pages/Profile"));
+const AccountSettings = lazy(() => import("./pages/AccountSettings"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
-  return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/explore" element={<ExploreGames />} />
-        <Route
-          path="/game/:id"
-          element={
-            <ProtectedRoute>
-              <GameDetails />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/my-profile"
-          element={
-            <ProtectedRoute>
-              <MyProfile />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/update-profile"
-          element={
-            <ProtectedRoute>
-              <UpdateProfile />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/developers"
-          element={
-            <ProtectedRoute>
-              <MeetDeveloper />
-            </ProtectedRoute>
-          }
-        />
-        {/* <Route path="/popular" element={<PopularGames />} /> */}
-
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
-  );
-}
-
-function App() {
+export default function App() {
   return (
     <AuthProvider>
-      <AppContent />
-      <ToastContainer
-        position="bottom-right"
-        autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop={true}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="dark"
-      />
+      <ToastProvider>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="explore" element={<Explore />} />
+            <Route path="game/:id" element={<GameDetails />} />
+            <Route path="shelf" element={<Shelf />} />
+            <Route path="developers" element={<About />} />
+            <Route path="privacy" element={<Privacy />} />
+            <Route path="forgot-password" element={<ForgotPassword />} />
+            <Route element={<GuestOnly />}>
+              <Route path="login" element={<Login />} />
+              <Route path="register" element={<Register />} />
+            </Route>
+            <Route element={<RequireAuth />}>
+              <Route path="my-profile" element={<Profile />} />
+              <Route path="update-profile" element={<AccountSettings />} />
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </ToastProvider>
     </AuthProvider>
   );
 }
-
-export default App;
