@@ -49,8 +49,8 @@ export default function About() {
               to look a mobile game over before giving it space on your phone.
             </p>
             <p>
-              The descriptions and cover artwork are made for this site. Ratings and sizes come from
-              the App Store. No publisher pays to be listed.
+              The descriptions are written for this site. Ratings and sizes come from the App Store,
+              and the covers are the publishers' own artwork. No publisher pays to be listed.
             </p>
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-6">

@@ -94,19 +94,16 @@
   }
   .field[aria-invalid="true"] { border-color: var(--danger); }
 
-  /* The front of a game case: hinge on the left, artwork, title along the foot. */
+  /* The boxed game: cover on top, title along the foot. */
   .case {
-    position: relative; display: flex; flex-direction: column; overflow: hidden;
-    aspect-ratio: 4 / 5; container-type: inline-size;
-    background: var(--case); color: var(--case-text);
-    border-radius: 3px 10px 10px 3px;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--case); color: var(--case-text); border-radius: 3px 10px 10px 3px;
   }
-  .case::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4.5%; background: rgb(16 36 43 / 0.22); }
-  .case-art { flex: 1; min-height: 0; padding: 7% 9% 0 13%; }
-  .case-art svg { width: 100%; height: 100%; }
+  .case img { width: 100%; aspect-ratio: 1; object-fit: cover; }
   .case-title {
-    padding: 4% 8% 8% 13%; font-family: var(--font-display); font-weight: 800; font-stretch: 85%;
-    font-size: 11cqi; line-height: 1.05; overflow-wrap: break-word;
+    flex: 1; display: flex; align-items: center; padding-inline: 0.8rem;
+    font-family: var(--font-display); font-weight: 800; font-stretch: 85%;
+    font-size: 1.25rem; line-height: 1.05;
   }
 
   /* Shelf */

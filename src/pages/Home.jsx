@@ -6,7 +6,7 @@ import Newsletter from "../components/Newsletter";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { byRating, caseStyle, categories, games } from "../lib/games";
 
-const popular = [...games].sort(byRating).slice(0, 5);
+const popular = [...games].sort(byRating).slice(0, 8);
 
 export default function Home() {
   usePageMeta();

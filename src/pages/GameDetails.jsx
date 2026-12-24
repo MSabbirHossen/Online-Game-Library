@@ -1,7 +1,7 @@
 import { FaApple, FaGooglePlay } from "react-icons/fa";
 import { Link, useParams } from "react-router";
 import { GameGrid } from "../components/GameCard";
-import GameCase from "../components/GameCase";
+import GameCover from "../components/GameCover";
 import SaveButton from "../components/SaveButton";
 import { usePageMeta } from "../hooks/usePageMeta";
 import {
@@ -39,8 +39,11 @@ function Details({ game }) {
         All games
       </Link>
 
-      <article className="mt-3 grid gap-8 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-12">
-        <GameCase game={game} className="w-full max-w-64 md:max-w-none" />
+      <article className="mt-3 grid gap-8 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <GameCover game={game} sizes="(min-width: 1024px) 564px, 94vw" priority />
+          <p className="mt-2 text-sm text-muted">Official artwork, owned by its publisher.</p>
+        </div>
         <div>
           <h1 className="display text-4xl sm:text-5xl">{game.title}</h1>
           <p className="mt-3 text-muted">

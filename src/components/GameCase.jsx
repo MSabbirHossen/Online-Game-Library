@@ -1,13 +1,10 @@
 import { caseStyle } from "../lib/games";
-import GameArt from "./GameArt";
 
-/** The front cover of a game. Purely visual: put the real title next to it. */
-export default function GameCase({ game, className = "" }) {
+/** The boxed game that slides out of the shelf. Purely visual: name the link around it. */
+export default function GameCase({ game }) {
   return (
-    <div className={`case ${className}`} style={caseStyle(game.category)} aria-hidden="true">
-      <div className="case-art">
-        <GameArt id={game.id} />
-      </div>
+    <div className="case" style={caseStyle(game.category)} aria-hidden="true">
+      <img src={`/covers/${game.id}-square.webp`} alt="" width="480" height="480" draggable="false" />
       <div className="case-title">{game.title}</div>
     </div>
   );

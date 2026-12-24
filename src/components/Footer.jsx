@@ -9,8 +9,8 @@ export default function Footer() {
         <div className="max-w-md text-sm">
           <p className="display text-xl">GameHub</p>
           <p className="mt-3 text-white/80">
-            An independent guide, not connected to the publishers listed. Game names belong to their
-            owners. Ratings, sizes and requirements come from the US App Store, checked on{" "}
+            An independent guide, not connected to the publishers listed. Game names and
+            artwork belong to their owners. Ratings, sizes and requirements come from the US App Store, checked on{" "}
             {checkedOn}.
           </p>
         </div>

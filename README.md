@@ -13,7 +13,7 @@ requirements, and open in the official store.
 - Save games to a shelf on your device, no account needed
 - Accounts with email or Google: email confirmation, password reset, profile editing, deletion
 - Light and dark themes, following the device setting
-- Original cover artwork for every game, with no publisher images
+- Official cover artwork for every game, optimised and served locally
 
 ## Run it
 
@@ -42,7 +42,8 @@ To try accounts without touching real users, run
 ## Add a game
 
 1. Add an entry to `src/data/games.json`. The `id` is part of the address, so never reuse one.
-2. Draw its artwork in `src/components/GameArt.jsx` under the same `id`.
+2. Add its artwork to `public/covers`: `<id>-wide.webp` (960x540), `<id>-wide-small.webp` (480x270)
+   and `<id>-square.webp` (480x480). Record where it came from in `docs/cover-sources.md`.
 3. Run `npm run data:refresh`, then `npm run check`.
 
 ## How it fits together
@@ -57,4 +58,5 @@ Built with React, Vite, Tailwind CSS and Firebase Authentication.
 
 ## License
 
-The code is under the [MIT License](LICENSE). Game names belong to their owners.
+The code is under the [MIT License](LICENSE). Game names and the
+artwork in `public/covers` belong to their publishers and are not covered by that license.

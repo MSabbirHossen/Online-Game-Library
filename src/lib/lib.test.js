@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { expect, test } from "vitest";
 import pages from "../data/pages.json";
 import { authErrorMessage } from "./auth-errors";
@@ -54,4 +55,12 @@ test("closing the Google window is not an error, and unknown codes are not leake
 
 test("descriptions fit in search results and previews", () => {
   for (const page of Object.values(pages)) expect(page.description.length).toBeLessThan(170);
+});
+
+test("every game has all three cover files", () => {
+  for (const { id } of games) {
+    for (const kind of ["wide", "wide-small", "square"]) {
+      expect(existsSync(`public/covers/${id}-${kind}.webp`), `${id}-${kind}`).toBe(true);
+    }
+  }
 });
