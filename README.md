@@ -5,7 +5,9 @@ requirements, and open in the official store.
 
 [Live site](https://online-game-library.web.app/)
 
-![GameHub home page showing games as spines on a shelf](docs/preview.png)
+| Light | Dark |
+| --- | --- |
+| ![GameHub home page in the light theme](docs/home-light.png) | ![GameHub home page in the dark theme](docs/home-dark.png) |
 
 ## Features
 
