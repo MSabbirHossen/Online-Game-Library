@@ -57,7 +57,7 @@ export default function About() {
             <li>
               <a
                 className="link inline-flex min-h-11 items-center"
-                href="https://msabbirhossen.github.io/"
+                href="https://sabb1rhossen.github.io/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
