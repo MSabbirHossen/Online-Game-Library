@@ -23,6 +23,7 @@ export const TEXT = {
     sendEmail: "Send by email",
     subject: "Message from GameHub",
     projects: "Projects",
+    open: "Open {app}",
     links: {
       whatsapp: "WhatsApp",
       telegram: "Telegram",
