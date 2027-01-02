@@ -92,3 +92,9 @@ export const messageLink = (link, subject, message) =>
   link.startsWith("mailto:")
     ? `${link}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replace(/\r?\n/g, "\r\n"))}`
     : `${link}?text=${encodeURIComponent(`${subject}\n\n${message}`)}`;
+
+/** The message with the visitor's name under it. Accounts without a name may show their email address: leave that out. */
+export const signed = (message, sender) => {
+  const name = sender.trim();
+  return name && !name.includes("@") ? `${message.trim()}\n\n— ${name}` : message.trim();
+};

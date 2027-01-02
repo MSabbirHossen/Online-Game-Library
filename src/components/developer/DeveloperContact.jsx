@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { BrandMark } from "./BrandMark";
-import { CHATS, messageLink } from "./developerData";
+import { CHATS, messageLink, signed } from "./developerData";
 
 /** One message, written here and sent from the visitor's own WhatsApp, Telegram or email. */
-export function DeveloperContact({ text }) {
+export function DeveloperContact({ text, sender }) {
   const [picked, setReason] = useState("");
   const [message, setMessage] = useState("");
   const [via, setVia] = useState("whatsapp");
@@ -17,7 +17,7 @@ export function DeveloperContact({ text }) {
   const send = () => {
     const chat = CHATS.find(({ id }) => id === via);
     if (!chat) return;
-    const link = messageLink(chat.link, subject, message.trim());
+    const link = messageLink(chat.link, subject, signed(message, sender));
     // A mail link must not leave an empty tab behind
     if (via === "email") window.open(link, "_self");
     else window.open(link, "_blank", "noopener,noreferrer");

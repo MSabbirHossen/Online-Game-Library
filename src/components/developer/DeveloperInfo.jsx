@@ -32,8 +32,11 @@ const LinkRow = ({ link, mark, title, text, tip }) => (
   </li>
 );
 
-/** Who made this app: the same page in every project, in the colours of the app around it. */
-export function DeveloperInfo({ lang = "en" }) {
+/**
+ * Who made this app: the same page in every project, in the colours of the app around it.
+ * `sender` is the visitor's name, when the app knows it; it signs their message.
+ */
+export function DeveloperInfo({ lang = "en", sender = "" }) {
   const [open, setOpen] = useState(false);
   const text = TEXT[lang] ?? TEXT.en;
 
@@ -67,7 +70,7 @@ export function DeveloperInfo({ lang = "en" }) {
         </button>
       </section>
 
-      <DeveloperContact text={text} />
+      <DeveloperContact text={text} sender={sender} />
 
       <section className="dev-tile">
         <h2>{text.projects}</h2>
