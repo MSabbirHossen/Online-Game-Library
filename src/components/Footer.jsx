@@ -46,7 +46,7 @@ export default function Footer() {
         </ul>
       </div>
       <p className="wrap mt-8 text-sm text-white/80">
-        © {new Date().getFullYear()} GameHub, made by MS Hossen
+        © {new Date().getFullYear()} GameHub, made by Md. Sabbir Hossen
       </p>
     </footer>
   );
